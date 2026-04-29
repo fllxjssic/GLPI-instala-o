@@ -1,143 +1,174 @@
-# GLPI - Guia de Instalação em Ambiente Linux
+# Instalação do GLPI no Ubuntu (Genérico - Produção)
 
-Este documento apresenta um guia padronizado para instalação do GLPI em ambientes Linux, independente da distribuição utilizada.
-
-O objetivo é fornecer uma base confiável para implantação do :contentReference[oaicite:0]{index=0} em ambientes de teste, homologação ou produção.
+Este documento descreve o passo a passo para instalação do GLPI em ambiente Linux utilizando Apache, MariaDB e PHP.
 
 ---
 
-# 1. Pré-requisitos do Ambiente
+## 🧰 Pré-requisitos
 
-Antes da instalação, o servidor deve atender aos seguintes requisitos:
+Execute todos os comandos como `root` ou com `sudo`.
 
-## Sistema Operacional
-- Distribuição Linux baseada em Debian ou RedHat
-- Acesso root ou permissões sudo
+Atualize o sistema:
 
-## Componentes necessários
-- Servidor Web: Apache ou Nginx
-- Banco de Dados: MySQL ou MariaDB
-- PHP versão 8.1 ou superior
-
-## Extensões PHP obrigatórias
-- php-mysql  
-- php-curl  
-- php-gd  
-- php-xml  
-- php-mbstring  
-- php-zip  
-- php-intl  
-- php-bz2  
-- php-imap  
-- php-apcu  
-
----
-
-# 2. Atualização do Sistema
-
+```bash
 sudo apt update && sudo apt upgrade -y
+```
+
+Instale pacotes básicos:
+
+```bash
+sudo apt install wget curl unzip gnupg2 -y
+```
 
 ---
 
-# 3. Instalação do Servidor Web (Apache)
+## 🌐 Instalação do Apache
 
+```bash
 sudo apt install apache2 -y
+sudo systemctl enable apache2
+sudo systemctl start apache2
+```
 
 ---
 
-# 4. Instalação do Banco de Dados
+## 🐬 Instalação do MariaDB
 
+```bash
 sudo apt install mariadb-server -y
+sudo systemctl enable mariadb
+sudo systemctl start mariadb
+```
 
 ---
 
-# 5. Instalação do PHP e Dependências
+## 🧱 Instalação do PHP e extensões
 
+```bash
 sudo apt install php php-mysql php-curl php-gd php-xml php-mbstring php-zip php-intl php-bz2 php-imap php-apcu -y
+```
 
 ---
 
-# 6. Inicialização dos Serviços
+## 🗄️ Criação do banco de dados
 
-sudo systemctl enable apache2  
-sudo systemctl start apache2  
+Acesse o MariaDB:
 
-sudo systemctl enable mariadb  
-sudo systemctl start mariadb  
+```bash
+sudo mysql -u root
+```
 
----
+Execute:
 
-# 7. Criação do Banco de Dados
-
-sudo mysql -u root -p
-
-CREATE DATABASE glpi;  
-CREATE USER 'glpi_user'@'localhost' IDENTIFIED BY 'senha_forte';  
-GRANT ALL PRIVILEGES ON glpi.* TO 'glpi_user'@'localhost';  
-FLUSH PRIVILEGES;  
+```sql
+CREATE DATABASE glpi CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+CREATE USER 'glpi_user'@'localhost' IDENTIFIED BY 'SENHA_FORTE';
+GRANT ALL PRIVILEGES ON glpi.* TO 'glpi_user'@'localhost';
+FLUSH PRIVILEGES;
 EXIT;
+```
 
 ---
 
-# 8. Download da Aplicação
+## 📥 Download do GLPI
 
+```bash
 wget https://github.com/glpi-project/glpi/releases/latest/download/glpi.tgz
+```
 
 ---
 
-# 9. Extração dos Arquivos
+## 📦 Extração
 
+```bash
 tar -xvzf glpi.tgz
+```
 
 ---
 
-# 10. Implantação no Servidor Web
+## 📁 Deploy da aplicação
 
+```bash
 sudo mv glpi /var/www/html/
+```
 
 ---
 
-# 11. Ajuste de Permissões
+## 🔐 Permissões
 
-sudo chown -R www-data:www-data /var/www/html/glpi  
-sudo chmod -R 755 /var/www/html/glpi  
+```bash
+sudo chown -R www-data:www-data /var/www/html/glpi
+sudo chmod -R 755 /var/www/html/glpi
+```
 
 ---
 
-# 12. Reinicialização do Servidor Web
+## ⚙️ Configuração do Apache
 
+Reinicie o serviço:
+
+```bash
 sudo systemctl restart apache2
+```
 
 ---
 
-# 13. Acesso à Aplicação
+## 🌐 Acesso ao sistema
 
-A instalação pode ser acessada através do navegador:
+Abra no navegador:
 
-http://IP_DO_SERVIDOR/glpi
+```
+http://SEU-IP/glpi
+```
+
+Exemplo:
+
+```
+http://192.168.0.100/glpi
+```
 
 ---
 
-# 14. Finalização da Instalação
+## 🧭 Assistente de instalação
 
-Após concluir o assistente de instalação no navegador, execute a remoção do instalador:
+No navegador:
 
+- Selecionar idioma  
+- Aceitar termos de uso  
+- Informar banco de dados  
+- Criar usuário administrador  
+
+---
+
+## 🔒 Pós-instalação (segurança)
+
+Remover instalador:
+
+```bash
 sudo rm -rf /var/www/html/glpi/install/install.php
+```
 
 ---
 
-# 15. Validação
+## 🧪 Validação da instalação
 
-A instalação será considerada concluída com sucesso se:
+A instalação será considerada concluída quando:
 
-- A interface web estiver acessível  
-- O login administrativo estiver funcionando  
-- O banco de dados estiver conectado corretamente  
+- Interface web estiver acessível  
+- Login administrativo funcionar  
+- Conexão com banco estiver OK  
 
 ---
 
-# 16. Conclusão
+## ✅ Conclusão
 
-A aplicação foi implantada com sucesso e encontra-se operacional para uso em ambiente Linux.
+O GLPI foi instalado com sucesso e está operacional para uso em ambiente de monitoramento e gestão de ativos.
 
-Este guia pode ser reutilizado como padrão de instalação em diferentes distribuições.
+---
+
+## 🚀 Próximos passos recomendados
+
+- Configurar HTTPS (SSL)  
+- Ajustar backups automáticos do banco  
+- Configurar envio de e-mails  
+- Implementar monitoramento do servidor  
