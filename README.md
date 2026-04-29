@@ -171,4 +171,15 @@ O GLPI foi instalado com sucesso e está operacional para uso em ambiente de mon
 - Configurar HTTPS (SSL)  
 - Ajustar backups automáticos do banco  
 - Configurar envio de e-mails  
-- Implementar monitoramento do servidor  
+- Implementar monitoramento do servidor
+
+---
+
+## 🚀 Portfólio
+
+Este projeto faz parte de um laboratório de infraestrutura contendo:
+
+- GLPI (ITSM / chamados)
+- Zabbix (monitoramento)
+- Wazuh (segurança / SIEM)
+  
