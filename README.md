@@ -1,4 +1,4 @@
-# Instalação do GLPI no Ubuntu (Genérico - Produção)
+# Instalação do GLPI
 
 Este documento descreve o passo a passo para instalação do GLPI em ambiente Linux utilizando Apache, MariaDB e PHP.
 
